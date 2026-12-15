@@ -1,0 +1,13 @@
+# Binaries
+*.exe
+/slipwise
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+
+# Local config & env
+.env
+config.toml
