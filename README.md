@@ -1,23 +1,39 @@
-# Slipwise
+# SlipWise
 
-Modular Monolith + Single-Binary architecture (Go backend + embedded Vue 3 multi-app frontend).
+SlipWise is a personal expense tracker built with a Go Fiber backend and a Next.js App Router frontend.
 
-## Structure
+## Repository layout
 
-- `main.go` — Single-binary entry point (`go:embed static/*`)
-- `cmd/` — CLI & HTTP server startup
-- `internal/` — Domain-driven Go packages (`auth`, `config`, `slip`, `webhook`)
-- `frontend/` — Multi-app Vue 3 workspace (`apps/main`, `apps/widget`, `src/`)
-- `i18n/` — Localization JSON files
-- `static/` — Built frontend assets embedded into the Go binary
-- `docker-compose.yml` — PostgreSQL & Redis for local development
+The repository contains these paths:
 
-## Quick Start
+- `main.go` embeds `static/*` into the Go binary and calls `cmd.Execute`.
+- `cmd/` starts the Fiber HTTP server.
+- `internal/config/` loads runtime configuration from environment variables.
+- `internal/domain/` holds domain types and business rules without framework dependencies.
+- `internal/httpapi/` configures Fiber middleware, `/api/v1` routes, and static file serving.
+- `frontend/` holds the Next.js 16 App Router workspace (`src/app/` and `src/components/`).
+- `i18n/` stores English (`en-US.json`) and Thai (`th-TH.json`) translation files.
+- `static/` holds static files embedded into the Go binary.
+- `docker-compose.yml` defines local PostgreSQL and Redis containers.
+
+## Local development
+
+Start the local containers, the Go backend, and the Next.js development server:
+
+1. Start PostgreSQL and Redis with `docker compose up -d`.
+2. Start the Go Fiber server on port 8080 with `go run .`.
+3. Change to `frontend/` and start the Next.js server on port 3000 with `npm run dev`.
+
+## Verification
+
+Run the Go tests from the repository root:
 
 ```bash
-# 1. Start PostgreSQL & Redis
-docker compose up -d
+go test ./...
+```
 
-# 2. Run Go server
-go run .
+Run the production frontend build from `frontend/`:
+
+```bash
+npm run build
 ```

@@ -1,33 +1,32 @@
 ---
-description: Slipwise project architecture, directory layout, and local development commands.
+description: SlipWise project architecture, directory layout, and local development commands.
 ---
 
-# Slipwise Project Overview
+# SlipWise project overview
 
-Slipwise uses a **Modular Monolith + Single-Binary** architecture with a Go backend (`go 1.26`) and an embedded Vue 3 multi-app frontend (`vue ^3.5.0`, `vite ^6.0.0`).
+SlipWise uses a Go backend (`go 1.26` with Fiber v2) and a Next.js 16 App Router frontend (`react ^19.0.0`, Tailwind CSS 4, TypeScript).
 
-## Directory Structure
+## Directory structure
 
-- `main.go` — Single-binary entry point (`go:embed static/*`)
-- `cmd/` — CLI and HTTP server startup
-- `internal/` — Domain-driven Go packages:
-  - `internal/auth`
-  - `internal/config`
-  - `internal/slip`
-  - `internal/webhook`
-- `frontend/` — Multi-app Vue 3 workspace (`apps/main`, `apps/widget`, `src/`, `vite.config.js`)
-- `i18n/` — Localization JSON files
-- `static/` — Built frontend assets embedded into the Go binary
-- `docker-compose.yml` — PostgreSQL & Redis for local development
-- `config.sample.toml` — Sample configuration template
+The repository contains these paths:
 
-## Common Commands
+- `main.go` embeds `static/*` into the Go binary and calls `cmd.Execute`.
+- `cmd/server.go` loads configuration and starts the Fiber HTTP server.
+- `internal/config/` loads runtime configuration from environment variables.
+- `internal/domain/` defines pure domain types and business rules.
+- `internal/httpapi/` defines the Fiber app, middleware, `/api/v1` routes, and embedded static file fallback.
+- `frontend/` holds the Next.js App Router workspace (`next.config.ts`, `tsconfig.json`, `src/app/`, `src/components/`).
+- `i18n/` holds localization JSON files (`en-US.json`, `th-TH.json`).
+- `static/` holds static files embedded into the Go binary.
+- `docker-compose.yml` defines local PostgreSQL and Redis services.
+- `config.sample.toml` and `.env.example` document configuration keys.
 
-- Start local dependencies (PostgreSQL & Redis):
-  `docker compose up -d`
-- Run Go backend:
-  `go run .`
-- Run frontend dev server (from `frontend/`):
-  `npm run dev`
-- Build frontend assets into `static/` (from `frontend/`):
-  `npm run build`
+## Common commands
+
+Use these commands from the repository root unless noted:
+
+- Start PostgreSQL and Redis with `docker compose up -d`.
+- Start the Go Fiber backend with `go run .`.
+- Run Go tests with `go test ./...`.
+- Start the Next.js development server from `frontend/` with `npm run dev`.
+- Build the Next.js application from `frontend/` with `npm run build`.
